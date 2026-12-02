@@ -15,5 +15,5 @@ authors:
     affiliation: "Universidad de Salamanca"
 # Completar cuando Zenodo asigne el DOI:
 # doi: "10.5281/zenodo.XXXXXXX"
-repository-code: "https://github.com/USUARIO/desercion-traslado"
+repository-code: "https://github.com/David-anv/desercion-traslado"
 keywords: [deserción universitaria, traslado estudiantil, gratuidad, HJ-Biplot, logit multinomial, Chile]

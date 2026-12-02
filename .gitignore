@@ -1,0 +1,11 @@
+# Nunca subir datos reales, claves ni resultados con datos reales
+data/real/
+*.pkl
+*.xlsx
+.salt
+*.key
+.env
+outputs/*
+!outputs/.gitkeep
+__pycache__/
+.DS_Store

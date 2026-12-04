@@ -1,0 +1,25 @@
+# 07 · Modelos logísticos multinivel (intercepto aleatorio por carrera) para la Tabla S1.
+# Uso: Rscript src/07_multinivel.R [carpeta_outputs]   (requiere lme4 y jsonlite)
+args <- commandArgs(trailingOnly = TRUE)
+out_dir <- if (length(args) > 0) args[1] else Sys.getenv("DT_OUTPUT_DIR", "outputs")
+suppressMessages(library(lme4))
+d <- read.csv(file.path(out_dir, "multinivel_input.csv"), check.names = FALSE)
+names(d) <- make.names(names(d))
+fx <- setdiff(names(d), c("const", "y", "carrera"))
+key <- c("gpa_Q1", "gpa_Q5", "reprob10", "pg1", "ingreso_diferido_2mas", "nem_z")
+out <- list()
+for (k in 1:2) {
+  s <- d[d$y %in% c(0, k), ]; s$yy <- as.integer(s$y == k)
+  f <- as.formula(paste("yy ~", paste(fx, collapse = " + "), "+ (1 | carrera)"))
+  m <- glmer(f, data = s, family = binomial, control = glmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 1e5)), nAGQ = 1)
+  ci <- confint(m, parm = key, method = "Wald")
+  v <- as.numeric(VarCorr(m)$carrera)
+  lab <- c("Traslado", "Sin traslado")[k]
+  for (x in key) out[[paste0(lab, "|", x)]] <- round(exp(c(fixef(m)[x], ci[x, ])), 3)
+  out[[paste0(lab, "|var_carrera")]] <- round(v, 4)
+  out[[paste0(lab, "|icc")]] <- round(v / (v + pi^2 / 3), 4)
+  out[[paste0(lab, "|n")]] <- nrow(s)
+  out[[paste0(lab, "|singular")]] <- isSingular(m)
+}
+writeLines(jsonlite::toJSON(out, auto_unbox = TRUE, digits = 4), file.path(out_dir, "multinivel.json"))
+print(out)

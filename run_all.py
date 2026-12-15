@@ -8,7 +8,7 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parent / 'src'
 PASOS = ['01_analisis_principal.py', '02_descriptivos.py', '03_contexto_demre.py', '04_bases_biplot.py', '05_biplots.py',
-         '06_analisis_complementarios.py']
+         '06_analisis_complementarios.py', '08_sensibilidad_estimacion.py']
 
 for paso in PASOS:
     t = time.time(); print(f'\n=== {paso} ===', flush=True)

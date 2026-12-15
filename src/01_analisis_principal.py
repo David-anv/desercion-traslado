@@ -132,10 +132,16 @@ rng = np.random.default_rng(SEED); progs = d.carrera.unique(); boot = []
 for b in range(N_BOOT):
     s_ = rng.choice(progs, len(progs), replace=True)
     idx = np.concatenate([np.where(d.carrera.values == p)[0] for p in s_])
+    Xb = Xs_.values[idx]
+    # v1.2.0: se eliminan las indicadoras de cohorte/facultad ausentes en la réplica (columnas constantes),
+    # que antes volvían singular la matriz de diseño e impedían la convergencia de cerca de la mitad de las réplicas
+    keep = [0] + [j for j in range(1, Xb.shape[1]) if Xb[:, j].std() > 0]
     try:
-        mb = sm.MNLogit(d.y.values[idx], Xs_.values[idx]).fit(disp=0, maxiter=300)
-        if not mb.mle_retvals.get('converged', True): continue
-        boot.append(curve(mb, Xs_.values[idx], None))
+        mb = sm.MNLogit(d.y.values[idx], Xb[:, keep]).fit(disp=0, maxiter=500)
+        if not mb.mle_retvals.get('converged', True):
+            mb = sm.MNLogit(d.y.values[idx], Xb[:, keep]).fit(disp=0, method='bfgs', maxiter=2000)
+            if not mb.mle_retvals.get('converged', True): continue
+        boot.append(curve(mb, Xs_.values[:, keep], None))
     except Exception:
         pass
 boot = np.array(boot)

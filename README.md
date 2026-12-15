@@ -75,9 +75,9 @@ Los datos individuales no se publican porque contienen información personal de 
 
 ## Cómo citar
 
-[![DOI](https://zenodo.org/badge/DOI/NUEVO_DOI.svg)](https://doi.org/NUEVO_DOI)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25244378.svg)](https://doi.org/10.5281/zenodo.25244378)
 
-> Núñez Villalobos, D., & Galindo Villardón, P. (2026). *Código de análisis: ¿Deserción o traslado?* (v1.2.0) [Software]. Zenodo. https://doi.org/NUEVO_DOI
+> Núñez Villalobos, D., & Galindo Villardón, P. (2026). *Código de análisis: ¿Deserción o traslado?* (v1.2.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25244378
 
 Ver también `CITATION.cff`.
 

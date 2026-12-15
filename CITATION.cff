@@ -14,6 +14,6 @@ authors:
     orcid: "https://orcid.org/0000-0001-6977-7545"
     affiliation: "Universidad de Salamanca"
 # Completar cuando Zenodo asigne el DOI:
-# doi: "10.5281/zenodo.XXXXXXX"
+# doi: "10.5281/zenodo.25244378"
 repository-code: "https://github.com/David-anv/desercion-traslado"
 keywords: [deserción universitaria, traslado estudiantil, gratuidad, HJ-Biplot, logit multinomial, Chile]
